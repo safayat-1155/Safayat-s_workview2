@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Department Table</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+      background: #f0f4f8;
+    }
+
+    .wrapper {
+      background: white;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.3rem;
+      color: #1a1a2e;
+      font-weight: 700;
+    }
+
+    /* ── Outer table ── */
+    table.outer {
+      border-collapse: collapse;
+      border: 2px solid #2c3e50;
+    }
+
+    table.outer td {
+      border: 2px solid #2c3e50;
+      vertical-align: top;
+      padding: 0;
+    }
+
+    /* Department label cell */
+    .dept-cell {
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1a1a2e;
+      white-space: nowrap;
+      vertical-align: top !important;
+      background: #eaf0fb;
+    }
+
+    .dept-cell .bullet {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: #2c3e50;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Section heading */
+    .section-heading {
+      padding: 6px 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #1a1a2e;
+      background: #d6e4f0;
+      border-bottom: 2px solid #2c3e50;
+    }
+
+    /* ── Inner course table ── */
+    table.course {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    table.course th,
+    table.course td {
+      border: 1px solid #2c3e50;
+      padding: 7px 14px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    table.course th {
+      background: #2c3e50;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ── Logo / Faculty row ── */
+    table.bottom {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    table.bottom td {
+      border: 1px solid #2c3e50;
+      padding: 14px 18px;
+      vertical-align: middle;
+    }
+
+    .logo-cell {
+      font-style: italic;
+      color: #555;
+      text-align: center;
+      font-size: 0.9rem;
+      background: #f7fbff;
+      min-width: 140px;
+    }
+
+    .faculty-cell {
+      font-size: 0.9rem;
+      color: #1a1a2e;
+    }
+
+    .faculty-cell .bullet {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: #2c3e50;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .faculty-cell ol {
+      margin: 4px 0 0 20px;
+      padding: 0;
+    }
+
+    .faculty-cell li {
+      margin: 2px 0;
+    }
+
+    /* ── IT section ── */
+    table.it-bottom {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    table.it-bottom td {
+      border: 1px solid #2c3e50;
+      padding: 10px 14px;
+      vertical-align: middle;
+      font-size: 0.9rem;
+    }
+
+    .it-logo {
+      font-style: italic;
+      color: #555;
+      text-align: center;
+      background: #f7fbff;
+    }
+
+    table.it-inner {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    table.it-inner th,
+    table.it-inner td {
+      border: 1px solid #2c3e50;
+      padding: 5px 12px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    table.it-inner th {
+      background: #2c3e50;
+      color: #fff;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <h2>Department</h2>
+
+  <table class="outer">
+    <!-- ════ CSE ROW ════ -->
+    <tr>
+      <!-- Department Name -->
+      <td class="dept-cell">
+        <span class="bullet"></span>CSE
+      </td>
+
+      <!-- Right block: Course + Bottom section stacked -->
+      <td style="padding:0;">
+
+        <!-- 1. Course heading -->
+        <div class="section-heading">1. Course</div>
+
+        <!-- Course table -->
+        <table class="course">
+          <thead>
+            <tr>
+              <th>Course Code</th>
+              <th>Course Name</th>
+              <th>Credit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td>DLD</td>
+              <td rowspan="2">3</td>
+            </tr>
+            <tr>
+              <td colspan="2">EDC</td>
+            </tr>
+            <tr>
+              <td rowspan="2">03</td>
+              <td>IPL</td>
+              <td rowspan="2">1.5</td>
+            </tr>
+            <tr>
+              <td>SPL</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Logo + Faculty row -->
+        <table class="bottom">
+          <tr>
+            <td class="logo-cell">CSE logo</td>
+            <td class="faculty-cell">
+              <span class="bullet"></span><strong>Faculty</strong>
+              <ol>
+                <li>MBA</li>
+                <li>MBR</li>
+              </ol>
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+
+    <!-- ════ IT ROW ════ -->
+    <tr>
+      <td class="dept-cell">
+        <span class="bullet"></span>IT
+      </td>
+
+      <td style="padding:0;">
+        <table class="it-bottom">
+          <tr>
+            <td class="it-logo">IT logo</td>
+            <td style="padding:0;">
+              <table class="it-inner">
+                <thead>
+                  <tr>
+                    <th>Faculty</th>
+                    <th>Section</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>i. SRN</td>
+                    <td>d. A</td>
+                  </tr>
+                  <tr>
+                    <td>ii. SSR</td>
+                    <td>e. B<br>f. C</td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+  </table>
+</div>
+</body>
+</html>
